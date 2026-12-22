@@ -45,7 +45,9 @@ class ProjectManagementTest extends TestCase
 
         $this->actingAs(User::factory()->create());
 
-        $this->get(route('projects.index'))->assertForbidden();
+        $this->get(route('projects.index'))
+            ->assertForbidden()
+            ->assertInertia(fn (Assert $page) => $page->component('AccessDenied'));
         $this->post(route('projects.store'), $this->validProject())->assertForbidden();
         $this->put(route('projects.update', $project), $this->validProject())->assertForbidden();
         $this->delete(route('projects.destroy', $project))->assertForbidden();
