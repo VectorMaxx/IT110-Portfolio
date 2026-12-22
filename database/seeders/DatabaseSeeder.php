@@ -3,23 +3,26 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
      * Seed the application's database.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call(OwnerSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Sample data for trying the app on your own computer.
+        if (app()->isLocal()) {
+            $this->call(ProjectSeeder::class);
+
+            // A second account that is not the owner, for the access check.
+            User::query()->firstOrCreate(
+                ['email' => 'visitor@example.com'],
+                ['name' => 'Demo Visitor', 'password' => 'password'],
+            );
+        }
     }
 }
