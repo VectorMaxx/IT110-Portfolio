@@ -40,5 +40,13 @@ class ProjectSeeder extends Seeder
             'project_url' => 'https://github.com/VectorMaxx/Capstone-Debugging-Depths-Gamedev',
             'technologies' => 'Unity, C#',
         ]);
+
+        Project::create([
+            'title' => 'Handwritten Digit Recognition',
+            'description' => 'A drawing app that compares two models at reading handwritten digits. The ANN reached 97.5% accuracy and the CNN reached 98.5%. Made with a partner for our CSC126 midterm project.',
+            'category' => 'Desktop App',
+            'project_url' => 'https://github.com/VectorMaxx/CSC126-ANN-CNN-Project',
+            'technologies' => 'Python, TensorFlow',
+        ]);
     }
 }
