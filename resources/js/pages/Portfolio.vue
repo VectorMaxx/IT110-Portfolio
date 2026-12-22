@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
-import ProfileSection from '@/components/portfolio/ProfileSection.vue';
+import { Head } from '@inertiajs/vue3';
+import AboutSection from '@/components/portfolio/AboutSection.vue';
+import ContactSection from '@/components/portfolio/ContactSection.vue';
+import HeroSection from '@/components/portfolio/HeroSection.vue';
+import NightSky from '@/components/portfolio/NightSky.vue';
 import ProjectsSection from '@/components/portfolio/ProjectsSection.vue';
+import SiteHeader from '@/components/portfolio/SiteHeader.vue';
 import SkillsSection from '@/components/portfolio/SkillsSection.vue';
 import { profile } from '@/data/profile';
-import { dashboard, login } from '@/routes';
 import type { Project } from '@/types';
 
 defineProps<{
@@ -17,46 +20,32 @@ defineProps<{
         <meta name="description" :content="profile.bio" />
     </Head>
 
-    <header class="bg-hero text-hero-foreground">
-        <div
-            class="mx-auto flex max-w-5xl items-center justify-between gap-6 px-5 py-5 sm:px-8"
-        >
-            <nav aria-label="Portfolio sections" class="flex gap-6">
-                <a
-                    href="#skills"
-                    class="py-1 underline-offset-4 hover:underline"
-                    >Skills</a
-                >
-                <a
-                    href="#projects"
-                    class="py-1 underline-offset-4 hover:underline"
-                    >Projects</a
-                >
-            </nav>
+    <div class="portfolio relative isolate overflow-hidden">
+        <NightSky />
+        <SiteHeader />
 
-            <Link
-                :href="$page.props.auth.user ? dashboard() : login()"
-                class="py-1 underline-offset-4 hover:underline"
+        <main>
+            <HeroSection />
+
+            <div
+                class="mx-auto grid max-w-7xl grid-cols-1 gap-20 px-5 pb-24 sm:px-8 md:gap-28"
             >
-                {{ $page.props.auth.user ? 'Dashboard' : 'Sign in' }}
-            </Link>
-        </div>
-    </header>
+                <ProjectsSection :projects="projects" />
+                <AboutSection />
+                <SkillsSection />
+                <ContactSection />
+            </div>
+        </main>
 
-    <main>
-        <ProfileSection />
-
-        <div class="mx-auto grid max-w-5xl gap-16 px-5 py-16 sm:px-8 md:gap-24">
-            <SkillsSection />
-            <ProjectsSection :projects="projects" />
-        </div>
-    </main>
-
-    <footer class="border-t">
-        <p
-            class="mx-auto max-w-5xl px-5 py-8 text-sm text-muted-foreground sm:px-8"
-        >
-            {{ profile.name }}, {{ new Date().getFullYear() }}
-        </p>
-    </footer>
+        <footer class="border-t border-glow/20">
+            <div
+                class="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 px-5 py-8 text-sm text-space-muted sm:px-8"
+            >
+                <p>{{ profile.name }}, {{ new Date().getFullYear() }}</p>
+                <a href="#home" class="underline-offset-4 hover:underline"
+                    >Back to top</a
+                >
+            </div>
+        </footer>
+    </div>
 </template>
