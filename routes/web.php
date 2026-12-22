@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'Welcome')->name('home');
+// Public portfolio: anyone can open it.
+Route::get('/', PortfolioController::class)->name('home');
 
 // Signed-in users only.
 Route::middleware(['auth'])->group(function () {
