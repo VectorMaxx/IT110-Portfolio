@@ -44,7 +44,7 @@ You need PHP 8.4.1 or newer with the `pdo_sqlite` extension, Composer, Node.js 2
     composer setup
     ```
 
-3. Create the demo accounts and sample projects:
+3. Create the demo accounts and add my projects:
 
     ```
     php artisan db:seed

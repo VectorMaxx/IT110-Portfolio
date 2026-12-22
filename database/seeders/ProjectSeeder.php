@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 class ProjectSeeder extends Seeder
 {
     /**
-     * Add sample projects to an empty portfolio.
+     * Add my projects to an empty portfolio.
      */
     public function run(): void
     {
@@ -16,18 +16,26 @@ class ProjectSeeder extends Seeder
             return;
         }
 
+        // The last one is the newest, so it appears first on the portfolio.
         Project::create([
-            'title' => '[Sample] University Store Finder',
-            'description' => 'Replace this with a real project. Say what it does, who it is for, and which part you built.',
+            'title' => 'EZBorrowing System',
+            'description' => 'An equipment borrowing system for students and faculty. A custodian approves requests, records returns, marks damaged items and exports reports to Excel. Built with PHP and MySQL.',
             'category' => 'Web App',
-            'project_url' => 'https://example.com/store-finder',
+            'project_url' => 'https://github.com/VectorMaxx/ITE18-Final-and-Midterm-Project',
         ]);
 
         Project::create([
-            'title' => '[Sample] HTML and CSS Portfolio',
-            'description' => 'Replace this with a real project. One or two sentences are enough for visitors to understand it.',
+            'title' => 'HTML and CSS Portfolio',
+            'description' => 'My earlier portfolio website, built with HTML and CSS. It has a menu that works on phones and sections for skills, education and contact.',
             'category' => 'UI/UX Design',
-            'project_url' => null,
+            'project_url' => 'https://github.com/VectorMaxx/portfolio-project',
+        ]);
+
+        Project::create([
+            'title' => 'Debugging Depths',
+            'description' => 'A role-playing game that teaches C programming, made with Unity as a capstone project. You can download it for Windows and Android.',
+            'category' => 'Game',
+            'project_url' => 'https://github.com/VectorMaxx/Capstone-Debugging-Depths-Gamedev',
         ]);
     }
 }

@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(OwnerSeeder::class);
 
-        // Sample data for trying the app on your own computer.
+        // Data for trying the app on your own computer.
         if (app()->isLocal()) {
             $this->call(ProjectSeeder::class);
 
