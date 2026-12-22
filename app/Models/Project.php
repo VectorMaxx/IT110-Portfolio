@@ -32,6 +32,7 @@ class Project extends Model
         'Web App',
         'Mobile App',
         'Desktop App',
+        'Game',
         'UI/UX Design',
         'Other',
     ];
