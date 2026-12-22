@@ -14,10 +14,11 @@ use Illuminate\Support\Carbon;
  * @property string $description
  * @property string $category
  * @property string|null $project_url
+ * @property string|null $technologies
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['title', 'description', 'category', 'project_url'])]
+#[Fillable(['title', 'description', 'category', 'project_url', 'technologies'])]
 class Project extends Model
 {
     /** @use HasFactory<ProjectFactory> */

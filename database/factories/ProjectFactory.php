@@ -22,6 +22,7 @@ class ProjectFactory extends Factory
             'description' => fake()->paragraph(),
             'category' => fake()->randomElement(Project::CATEGORIES),
             'project_url' => fake()->url(),
+            'technologies' => 'PHP, MySQL',
         ];
     }
 }

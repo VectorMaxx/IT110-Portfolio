@@ -23,6 +23,7 @@ class ProjectManagementTest extends TestCase
             'description' => 'Helps new students find their classrooms.',
             'category' => 'Web App',
             'project_url' => 'https://example.com/campus-map',
+            'technologies' => 'PHP, MySQL',
         ];
     }
 
@@ -103,13 +104,13 @@ class ProjectManagementTest extends TestCase
         $this->assertDatabaseCount('projects', 0);
     }
 
-    public function test_the_project_link_is_optional(): void
+    public function test_the_project_link_and_technologies_are_optional(): void
     {
         $this->actingAs(User::factory()->owner()->create())
-            ->post(route('projects.store'), [...$this->validProject(), 'project_url' => ''])
+            ->post(route('projects.store'), [...$this->validProject(), 'project_url' => '', 'technologies' => ''])
             ->assertSessionHasNoErrors();
 
-        $this->assertDatabaseHas('projects', ['title' => 'Campus Map', 'project_url' => null]);
+        $this->assertDatabaseHas('projects', ['title' => 'Campus Map', 'project_url' => null, 'technologies' => null]);
     }
 
     /**
@@ -125,6 +126,7 @@ class ProjectManagementTest extends TestCase
             'unknown category' => ['category', 'Not a category'],
             'link that is not a url' => ['project_url', 'not-a-link'],
             'link that runs a script' => ['project_url', 'javascript:alert(1)'],
+            'technologies too long' => ['technologies', str_repeat('a', 256)],
         ];
     }
 

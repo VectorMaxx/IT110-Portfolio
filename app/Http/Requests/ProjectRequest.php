@@ -29,6 +29,7 @@ class ProjectRequest extends FormRequest
             'description' => ['required', 'string', 'max:2000'],
             'category' => ['required', Rule::in(Project::CATEGORIES)],
             'project_url' => ['nullable', 'url:http,https', 'max:2048'],
+            'technologies' => ['nullable', 'string', 'max:255'],
         ];
     }
 

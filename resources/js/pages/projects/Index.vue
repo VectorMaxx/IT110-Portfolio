@@ -91,7 +91,11 @@ function deleteProject(): void {
                 <div class="min-w-0">
                     <h2 class="font-medium break-words">{{ project.title }}</h2>
                     <p class="mt-0.5 text-sm text-muted-foreground">
-                        {{ project.category }}
+                        {{
+                            [project.category, project.technologies]
+                                .filter(Boolean)
+                                .join(', ')
+                        }}
                     </p>
                     <p class="mt-2 line-clamp-2 max-w-prose text-sm">
                         {{ project.description }}

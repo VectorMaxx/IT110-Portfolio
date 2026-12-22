@@ -22,6 +22,7 @@ const initialValues: ProjectInput = {
     description: props.project?.description ?? '',
     category: props.project?.category ?? '',
     project_url: props.project?.project_url ?? '',
+    technologies: props.project?.technologies ?? '',
 };
 
 const saving = ref(false);
@@ -94,6 +95,16 @@ function submit(data: ProjectInput, form?: FormKitNode): void {
             validation="url"
             :validation-messages="{
                 url: 'Please enter a full link that starts with http:// or https://.',
+            }"
+        />
+        <FormKit
+            type="text"
+            name="technologies"
+            label="Technologies"
+            help="Optional. Separate them with commas, like PHP, MySQL"
+            validation="length:0,255"
+            :validation-messages="{
+                length: 'Please keep the technologies under 256 characters.',
             }"
         />
 

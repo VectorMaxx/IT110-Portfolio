@@ -22,6 +22,7 @@ class ProjectSeeder extends Seeder
             'description' => 'An equipment borrowing system for students and faculty. A custodian approves requests, records returns, marks damaged items and exports reports to Excel. Built with PHP and MySQL.',
             'category' => 'Web App',
             'project_url' => 'https://github.com/VectorMaxx/ITE18-Final-and-Midterm-Project',
+            'technologies' => 'PHP, MySQL',
         ]);
 
         Project::create([
@@ -29,6 +30,7 @@ class ProjectSeeder extends Seeder
             'description' => 'My earlier portfolio website, built with HTML and CSS. It has a menu that works on phones and sections for skills, education and contact.',
             'category' => 'UI/UX Design',
             'project_url' => 'https://github.com/VectorMaxx/portfolio-project',
+            'technologies' => 'HTML, CSS',
         ]);
 
         Project::create([
@@ -36,6 +38,7 @@ class ProjectSeeder extends Seeder
             'description' => 'A role-playing game that teaches C programming, made with Unity as a capstone project. You can download it for Windows and Android.',
             'category' => 'Game',
             'project_url' => 'https://github.com/VectorMaxx/Capstone-Debugging-Depths-Gamedev',
+            'technologies' => 'Unity, C#',
         ]);
     }
 }
