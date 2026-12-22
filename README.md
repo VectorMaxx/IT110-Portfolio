@@ -64,7 +64,7 @@ The app uses SQLite, so there is no database server to install. `composer setup`
 
 | Table      | What it stores                                                               |
 | ---------- | ---------------------------------------------------------------------------- |
-| `projects` | `title`, `description`, `category`, `project_url`                            |
+| `projects` | `title`, `description`, `category`, `project_url`, `technologies`            |
 | `users`    | The starter kit's accounts, plus `is_owner`, which marks the portfolio owner |
 
 To use MySQL or PostgreSQL instead, change the `DB_` values in `.env`, then run `php artisan migrate`.
@@ -87,7 +87,7 @@ There is no public registration page, because the portfolio has one owner.
 
 ## Browser checks
 
-Checked on December 22, 2026 at 375 px (phone), 1024 px and 1280 px wide.
+Checked on December 22, 2026 at 320 px and 375 px (phone), 768 px (tablet), and 1280 px and wider.
 
 | Check                                   | Result                                                                     |
 | --------------------------------------- | -------------------------------------------------------------------------- |
@@ -109,6 +109,8 @@ Run the automated tests with `php artisan test`. They need the built files, so r
 | Validation rules        | `app/Http/Requests/ProjectRequest.php`             |
 | Owner-only rule         | `app/Providers/AppServiceProvider.php`             |
 | Public page             | `resources/js/pages/Portfolio.vue`                 |
+| Public page sections    | `resources/js/components/portfolio`                |
+| Profile photo           | `public/images/profile.jpg`                        |
 | Profile and skills text | `resources/js/data/profile.ts`                     |
 | Manage Projects page    | `resources/js/pages/projects/Index.vue`            |
 | FormKit project form    | `resources/js/components/projects/ProjectForm.vue` |
@@ -123,7 +125,7 @@ Run the automated tests with `php artisan test`. They need the built files, so r
 4. Fill in the values Render asks for:
     - `APP_KEY`: the key from step 2
     - `OWNER_NAME`, `OWNER_EMAIL` and `OWNER_PASSWORD`: your real sign-in details. The password needs at least 12 characters.
-5. Deploy, then open the app's URL. Sign in and add your projects.
+5. Deploy, then open the app's URL. Sign in with the person icon at the top right and add your projects.
 
 Limits of the free plan:
 
