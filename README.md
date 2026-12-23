@@ -4,7 +4,9 @@ Final project by Russel Pilan for IT 110 Web Systems and Technologies, Caraga St
 
 Visitors can see my profile, skills and latest projects. I can sign in to a private dashboard to add, edit and delete those projects.
 
-Hosted app: https://russel-pilan-portfolio.onrender.com (the first visit can take about a minute to load)
+Hosted app: https://russel-pilan-portfolio.onrender.com
+
+The first visit can take about a minute to load. If you see a 502 error, wait a minute and refresh the page.
 
 ## Built with
 
