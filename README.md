@@ -4,7 +4,7 @@ Final project by Russel Pilan for IT 110 Web Systems and Technologies, Caraga St
 
 Visitors can see my profile, skills and latest projects. I can sign in to a private dashboard to add, edit and delete those projects.
 
-Hosted app: not deployed yet
+Hosted app: https://russel-pilan-portfolio.onrender.com (the first visit can take about a minute to load)
 
 ## Built with
 
@@ -123,6 +123,7 @@ Run the automated tests with `php artisan test`. They need the built files, so r
 2. In the [Render dashboard](https://dashboard.render.com), choose **New**, then **Blueprint**, and select the repository.
 3. Fill in `OWNER_EMAIL` and `OWNER_PASSWORD`, the details you will sign in with. The password needs at least 12 characters.
 4. Deploy, then open the app's URL. Your projects are already there. Sign in with the person icon at the top right to change them.
+5. After pushing new changes, open the web service on Render and choose **Manual Deploy**, then **Deploy latest commit**.
 
 Limits of the free plan:
 
