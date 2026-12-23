@@ -13,6 +13,8 @@ COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 ENV COMPOSER_ALLOW_SUPERUSER=1
+# The name shown in the browser tab.
+ENV VITE_APP_NAME="Russel Pilan"
 COPY . .
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 RUN npm ci --no-audit --no-fund
