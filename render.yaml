@@ -8,7 +8,7 @@ databases:
 
 services:
     - type: web
-      name: portfolio
+      name: russel-pilan-portfolio
       runtime: docker
       plan: free
       region: singapore
@@ -30,11 +30,12 @@ services:
             fromDatabase:
                 name: portfolio-db
                 property: connectionString
-          # Render asks you for these. Never write their real values in this file.
+          # Render creates a random secret key for the app.
           - key: APP_KEY
-            sync: false
+            generateValue: true
           - key: OWNER_NAME
-            sync: false
+            value: Russel Pilan
+          # Render asks you for these. Never write their real values in this file.
           - key: OWNER_EMAIL
             sync: false
           - key: OWNER_PASSWORD

@@ -120,12 +120,9 @@ Run the automated tests with `php artisan test`. They need the built files, so r
 `render.yaml` and `Dockerfile` set up the app and a PostgreSQL database on Render's free plan.
 
 1. Push this repository to GitHub.
-2. On your own computer, run `php artisan key:generate --show` and copy the result.
-3. In the [Render dashboard](https://dashboard.render.com), choose **New**, then **Blueprint**, and select the repository.
-4. Fill in the values Render asks for:
-    - `APP_KEY`: the key from step 2
-    - `OWNER_NAME`, `OWNER_EMAIL` and `OWNER_PASSWORD`: your real sign-in details. The password needs at least 12 characters.
-5. Deploy, then open the app's URL. Sign in with the person icon at the top right and add your projects.
+2. In the [Render dashboard](https://dashboard.render.com), choose **New**, then **Blueprint**, and select the repository.
+3. Fill in `OWNER_EMAIL` and `OWNER_PASSWORD`, the details you will sign in with. The password needs at least 12 characters.
+4. Deploy, then open the app's URL. Your projects are already there. Sign in with the person icon at the top right to change them.
 
 Limits of the free plan:
 
