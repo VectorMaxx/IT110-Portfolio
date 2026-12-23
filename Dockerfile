@@ -21,4 +21,6 @@ RUN npm run build && rm -rf node_modules
 # Keep only what the running app needs.
 FROM base
 COPY --from=build /app /app
+# Render refuses to start a program that has special permissions, and the app does not need any.
+RUN setcap -r /usr/local/bin/frankenphp
 CMD ["sh", "docker/start.sh"]
